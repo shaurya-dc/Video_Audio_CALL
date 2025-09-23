@@ -28,12 +28,16 @@ io.on('connection', (socket) => {
         io.to(to).emit("call:accepted",{from:socket.id,ans})
     })
 
-    socket.on('peer:nego:needed',({to,offer}) => {
-        io.to(to).emit("peer:nego:needed",{from:socket.id,offer})
+    socket.on("call:rejected", ({ to }) => {
+        io.to(to).emit("call:rejected", { from: socket.id });
+    });
+
+    socket.on('peer:nego:offer',({to,offer}) => {
+        io.to(to).emit("peer:nego:offer",{from:socket.id,offer})
     })
 
-    socket.on('peer:nego:done',({to,ans}) => {
-        io.to(to).emit("peer:nego:final",{from:socket.id,ans})
+    socket.on('peer:nego:answer',({to,ans}) => {
+        io.to(to).emit("peer:nego:answer",{from:socket.id,ans})
     })
 })
 
