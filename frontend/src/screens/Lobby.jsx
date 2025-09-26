@@ -29,7 +29,8 @@ function Lobby() {
   },[socket,handleRoom])
 
   return (
-    <div>Lobby
+    <div className='lobby'>
+      <h1>LOBBY</h1>
       <form action="" className='lobby-form' onSubmit={handleSubmit}>
         <label htmlFor="email">Email</label>
         <input type="email"  value={email} onChange={(e) => setEmail(e.target.value)}/>

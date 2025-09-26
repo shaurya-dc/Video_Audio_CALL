@@ -1,7 +1,80 @@
+body{
+    margin: 0;
+    padding: 0;
+    background-color: rgb(169, 226, 228);
+}
+
+.lobby{
+    display: flex; 
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 100vw;
+    height: 100vh;
+}
+
 .lobby-form{
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    margin-top: 50px;
+    margin-top: 20px;
+}
+
+.lobby-form input{
+    width: 15rem;
+    height: 1.5rem;
+    background: transparent;
+    outline: none;
+    border-radius: 5px;
+    border: 2px solid black;
+}
+
+.lobby-form button{
+    background-color: cadetblue;
+    width: 5rem;
+    height: 2rem;
+    border: 1px solid black;
+    border-radius: 2px;
+}
+
+.room{
+    background-color: rgb(0, 0, 0);
+    width: 100vw;
+    height: 100vh;
+}
+
+.room button{
+    width: 10vw;
+    height: 3rem;
+    background-color: rgb(114, 122, 122);
+    border-radius: 10px;
+    border: 3px solid rgb(56, 56, 56);
+}
+
+.videoaudio{
+    padding: 0px;
+}
+
+.buttons{
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    padding-top: 1rem;
+    padding-left: 4rem;
+}
+
+.buttons button{
+    margin-left: 20px;
+}
+
+.mystrem{
+    position: absolute;
+    top: 2rem;
+    margin-left: 2rem;
+    display: flex;
+}
+
+.remoteStream{
+    
 }

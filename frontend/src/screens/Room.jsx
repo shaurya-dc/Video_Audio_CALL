@@ -308,12 +308,9 @@ const handleScreenShare = useCallback(async () => {
   },[socket, handleUserJoined, handleIncomingCall, handleNegoNeedIncoming, handleNegoFinal,handleHangUp])
 
   return (
-    <div>
-      <h1>Room</h1>
-      <h2>{!remoteSocketId?'No One in Room':'Connected'}</h2>
-
-      My Stream
+    <div className='room'>
       {mystream && (<video
+        className='mystrem'
         autoPlay
         playsInline
         muted
@@ -322,11 +319,12 @@ const handleScreenShare = useCallback(async () => {
             videoEl.srcObject = mystream;
           }
         }}
-        style={{ width: "400px", height: "300px", backgroundColor: "black" }}
+        style={{ width: "15rem", height: "10rem", backgroundColor:"black" }}
         />
       )}
-      Remote Stream
+
       {remoteStream && (<video
+        className='remoteStream'
         autoPlay
         playsInline
         muted
@@ -335,14 +333,16 @@ const handleScreenShare = useCallback(async () => {
             videoEl.srcObject = remoteStream;
           }
         }}
-        style={{ width: "400px", height: "300px", backgroundColor: "black" }}
+        style={{ width: "100vw", height: "85vh", backgroundColor: "black" }}
         />
       )}
 
+
+      <div className='buttons'>
       {remoteSocketId && <button onClick={handleCall}>CALL</button>}
       
       {mystream && (
-        <div style={{ marginTop: "10px" }}>
+        <div className='videoaudio'>
           <button onClick={toggleAudio}>
             {isAudioMuted ? "Unmute" : "Mute"}
           </button>
@@ -353,10 +353,10 @@ const handleScreenShare = useCallback(async () => {
       )}
 
       {incomingCall && (
-        <div style={{ border: "1px solid black", padding: "10px", marginTop: "10px" }}>
-          <p>Incoming call from {incomingCall.from}</p>
+        <div>
           <button onClick={acceptCall}>Accept</button>
           <button onClick={rejectCall}>Reject</button>
+          <p style={{color:"white"}}>Incoming call from {incomingCall.from}</p>
         </div>
       )}
 
@@ -368,6 +368,7 @@ const handleScreenShare = useCallback(async () => {
         </div>
       )}
       {remoteStream && <button onClick={handleHangUp}>Hung Up</button>}
+    </div>
     </div>
   )
 }

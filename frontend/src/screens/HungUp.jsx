@@ -2,7 +2,7 @@ import React from 'react'
 
 function HungUp() {
   return (
-    <div><h1>HungUp</h1></div>
+    <div className='lobby'><h1>HungUp</h1></div>
   )
 }
 
